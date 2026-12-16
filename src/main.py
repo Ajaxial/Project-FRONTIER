@@ -274,6 +274,9 @@ def main():
     # Run repeated smelting cycles.
     run_smelter(storage, maximum_cycles=15)
 
+    # Display the final storage contents and remaining capacity.
+    display_storage(storage)
+
     
 
 # --------------------------------------------------
@@ -283,21 +286,29 @@ def main():
 def run_smelter(storage, maximum_cycles=None):
     """Run smelting cycles until blocked or the cycle limit is reached."""
 
+    stop_reason = None
+
     production_cycles = 0
 
     print()
     print("Starting smelter...")
 
-    # Attempt production until something stops us.
+    # Keep running while we have not reached the production limit.
     while maximum_cycles is None or production_cycles < maximum_cycles:
 
+        # Attempt one production cycle and collect its result.
         result = run_smelting_cycle(storage)
 
         # Stop if the production cycle was unsuccessful.
         if result != "success":
+            stop_reason = result
             break
 
+        # Count the successful production cycle.
         production_cycles += 1
+    else:
+        # The loop finished naturally because the cycle limit was reached.
+        stop_reason = "production_limit_reached"
 
     print()
     print("SMELTER REPORT")
@@ -306,13 +317,14 @@ def run_smelter(storage, maximum_cycles=None):
     print(f"Total iron ingots produced: {production_cycles * 6}")
 
     # Explain why production stopped.
-    if maximum_cycles is not None and production_cycles >= maximum_cycles:
+    # Translate the internal status into a readable report.
+    if stop_reason == "production_limit_reached":
         print("Smelter stopped: production limit reached.")
-    elif result == "insufficient_iron_ore":
+    elif stop_reason == "insufficient_iron_ore":
         print("Smelter stopped: insufficient iron ore.")
-    elif result == "insufficient_fuel":
+    elif stop_reason == "insufficient_fuel":
         print("Smelter stopped: insufficient fuel.")
-    elif result == "output_storage_full":
+    elif stop_reason == "output_storage_full":
         print("Smelter stopped: output storage full.")
 
 
