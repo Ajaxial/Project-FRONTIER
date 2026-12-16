@@ -182,7 +182,13 @@ Each area should be considered only when the current foundations justify it. Lon
 
 ## Current development target
 
-The next practical target is **Phase 1: Technical foundations**, followed by **Phase 2: the iron production proof of concept**.
+**Phase 1: Technical foundations is complete for the initial Python workflow.** Python and VS Code are installed and working, the project is cloned locally, and Git commits can be pushed to GitHub.
+
+**Phase 2: the iron production proof of concept is now active.** The current Python prototype includes a generic inventory, mass and volume capacity checks, an iron smelting recipe, repeated production, an optional cycle limit, clear stop reasons, and a storage report.
+
+The implemented smelter has been tested for normal production, a production-cycle limit, insufficient iron ore, insufficient fuel, and insufficient output storage. The tests confirm that a blocked cycle does not consume its inputs.
+
+Phase 2 is not yet complete. The mine, production over time, resumption after a blockage is cleared, and broader repeatability/inventory-integrity tests remain to be implemented or verified. The current prototype uses manually supplied starting materials and discrete production cycles.
 
 The first prototype deliberately excludes:
 - A player character.
