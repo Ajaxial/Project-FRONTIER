@@ -34,3 +34,20 @@ The simulation should use consistent internal units and present convenient units
 This principle is intended to prevent every new resource or product from requiring a new bespoke inventory implementation, and to support later logistics, transport and facility design.
 
 The first prototype does not need advanced physical simulation. Basic, explicit material properties and capacity calculations are sufficient when this system is introduced.
+
+
+## Production and inventory integrity
+
+A production operation must verify that it can complete before changing inventory.
+
+- Check that every required input is available in sufficient quantity.
+- Check that the required output can be accepted by its destination storage.
+- If any check fails, the operation must not consume inputs or create outputs.
+- When all checks pass, apply the input consumption and output creation as one logical production operation.
+- Report a clear reason when production is blocked, such as insufficient input material or insufficient output capacity.
+
+The initial iron-smelting prototype demonstrates these rules for a single recipe and a generic inventory. It also reports why the smelter stops, including a configured production-cycle limit.
+
+**Known limitation of the first implementation:** output capacity is checked against the current inventory before ingredients are removed. It does not yet account for storage space that will be freed by consuming inputs during the same production cycle. This is deliberately conservative for now; any change to net-capacity handling must be separately implemented and tested.
+
+The prototype's current material quantities and physical properties are illustrative. Where reliable real-world data is available, use realistic mass, density and volume values or sensible documented approximations. Keep calculation precision internally and round for display rather than repeatedly rounding intermediate results. Distinguish solid density from bulk density for loose materials.
