@@ -532,6 +532,44 @@ The user has tested the buildings and confirmed that the player cannot walk thro
 
 **This milestone is complete.**
 
+## 7.6 Building interaction (Completed)
+
+Proximity-based building interaction has been implemented and tested inside the reusable `res://scenes/building.tscn` scene.
+
+- **Input Map:** Added `interact` action bound to the **E** key.
+- **Added nodes in `building.tscn`:**
+  - `InteractionArea` (`Area2D`) with a larger `CollisionShape2D` detecting the player on collision mask 1.
+  - `InteractPrompt` (`Label`) displaying `Press E to interact` above the building when the player is in range.
+  - `InfoLayer` (`CanvasLayer`) → `InfoPanel` (`PanelContainer`) → `VBoxContainer` containing `NameLabel`, `TypeLabel`, `DescriptionLabel`, and `CloseButton`.
+- **Script:** `res://scripts/building.gd` attached to `Building`.
+  - Uses `@export` variables (`building_name`, `building_type`, `building_description`) so each building instance in `world.tscn` can display unique details from the Inspector.
+  - Connects `body_entered`, `body_exited`, and `CloseButton.pressed` in code inside `_ready()`.
+  - Toggles the info panel via `_unhandled_input()` when `interact` is pressed in range, and auto-closes when the player walks away.
+
+**Note for later:** Each building currently holds its own `InfoLayer` panel for simplicity. When scaling up, refactor this into a single shared UI panel in `world.tscn` driven by signals.
+
+---
+
+# 8. Current Prototype Status (Updated)
+
+The Godot prototype currently demonstrates:
+
+- A basic top-down world with ground, road, and controllable player (WASD + normalised diagonal movement).
+- Reusable building scenes with multiple instances, custom colours, and working player/building collision.
+- Proximity detection via `Area2D` and a floating `Press E to interact` prompt.
+- Per-building `@export` metadata displayed in an interactive info panel (`E` to toggle, `Close` button, auto-close on exit).
+
+**This milestone is complete.**
+
+---
+
+# 9. Immediate Next Development Task
+
+Choose one small next step before adding larger systems:
+
+- **Option A — Shared HUD refactor:** Move the building info panel out of individual `building.tscn` instances into a single shared UI node in `world.tscn`, driven by signals.
+- **Option B — Basic building storage/data:** Add a simple inventory dictionary to buildings so the info panel can display stored materials alongside name, type, and description.
+
 # 8. Current Prototype Status
 
 The Godot prototype currently demonstrates:
